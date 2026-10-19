@@ -87,7 +87,7 @@ public class EmployeeEditServlet extends HttpServlet {
                         pr.setCategory(pc);
                         if (pc == PayCategory.Hourly) {
                             String money = request.getParameter("hourly");
-                            if (money.isEmpty() || money == null) {
+                            if (money == null || money.isEmpty()) {
 
                                 // DO NOTHING ?
                             } else {
@@ -115,6 +115,14 @@ public class EmployeeEditServlet extends HttpServlet {
             }
         } catch (EmployeeServiceException ex) {
             error = ex.getMessage();
+            request.setAttribute("error", error);
+            request.setAttribute("e", e);
+            request.setAttribute("departmentList", es.getDepartments());
+            request.getRequestDispatcher("/EmployeeEdit.jsp")
+                .forward(request, response);
+        } catch (Exception exx) {
+
+            error = exx.getMessage();
             request.setAttribute("error", error);
             request.setAttribute("e", e);
             request.setAttribute("departmentList", es.getDepartments());
