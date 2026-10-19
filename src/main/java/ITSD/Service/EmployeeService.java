@@ -136,6 +136,10 @@ public class EmployeeService implements AutoCloseable {
         }
 
         if (isAdmin) {
+            if (e.getPayroll() == null) {
+                throw new EmployeeServiceException(
+                    "Rule 2: Invalid PayCategory");
+            }
             if (e.getPayroll().getCategory() == PayCategory.Salary) {
                 if (e.getPayroll().getAnnualSalary() <= 0) {
                     throw new EmployeeServiceException(
