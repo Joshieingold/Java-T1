@@ -1,0 +1,35 @@
+package ITSD.Entity;
+
+import ITSD.Repository.IEntityIntPK;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+// TODO 1.1 Department Entity
+
+@Entity
+public class Department implements IEntityIntPK {
+    @Id
+    int id;
+
+    String name;
+
+    public Department() { }
+
+    public Department(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    @Override
+    public String toString() {
+        return "Department{" +
+                "name='" + name + '\'' +
+                '}';
+    }
+}

@@ -1,0 +1,47 @@
+package ITSD.Entity;
+
+import ITSD.Repository.IEntityIntPK;
+import jakarta.persistence.*;
+
+// TODO 1.2 Employee Entity
+
+@Entity
+public class Employee implements IEntityIntPK {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    int id;
+
+    String code;
+
+    String name;
+
+    @ManyToOne
+    Department department;
+
+    @OneToOne(mappedBy = "employee",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    Payroll payroll;
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public Department getDepartment() { return department; }
+    public void setDepartment(Department department) { this.department = department; }
+
+    public Payroll getPayroll() { return payroll; }
+    public void setPayroll(Payroll payroll) { this.payroll = payroll; }
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "name='" + name + '\'' +
+                '}';
+    }
+}
