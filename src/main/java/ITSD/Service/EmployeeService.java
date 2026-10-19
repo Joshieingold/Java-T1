@@ -151,8 +151,17 @@ public class EmployeeService implements AutoCloseable {
                     "Rule 2: Invalid PayCategory");
             }
         }
-        employeeRepo.insert(e);
+
+        BetterUpdate(e);
     }
+    private void BetterUpdate(Employee e) {
+        if (e.getId() == 0) {
+            employeeRepo.insert(e);
+        } else {
+            employeeRepo.update(e);
+        }
+    }
+
     // delete an employee
     public void deleteEmployee(Employee e) { employeeRepo.delete(e.getId()); }
 }
