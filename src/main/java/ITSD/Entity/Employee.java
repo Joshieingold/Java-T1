@@ -11,10 +11,9 @@ public class Employee implements IEntityIntPK {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Employee_id")
     int id;
-    @Column(name = "Employee_cdoe") String code;
+    @Column(name = "Employee_code") String code;
     @Column(name = "Employee_name") String name;
-
-    @ManyToOne Department department;
+    @JoinColumn(name = "Department_id") @ManyToOne Department department;
 
     @OneToOne(mappedBy = "employee", cascade = CascadeType.ALL,
               orphanRemoval = true)

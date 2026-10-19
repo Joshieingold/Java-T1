@@ -10,9 +10,13 @@ public class Payroll implements IEntityIntPK {
     @Column(name = "Payroll_id")
     int id;
 
-    @OneToOne(fetch = FetchType.LAZY) Employee employee;
+    @JoinColumn(name = "Employee_id")
+    @OneToOne(fetch = FetchType.LAZY)
+    Employee employee;
 
-    @Enumerated(EnumType.ORDINAL) PayCategory category;
+    @Column(name = "PayCategory")
+    @Enumerated(EnumType.ORDINAL)
+    PayCategory category;
 
     @Column(name = "Hourly_Rate") double hourlyRate;
     @Column(name = "Annual_Salary") double annualSalary;

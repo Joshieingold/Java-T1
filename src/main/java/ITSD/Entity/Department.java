@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 @Entity
 public class Department implements IEntityIntPK {
     @Id @Column(name = "Department_id") int id;
-    @Column(name = "CustomerName") String name;
+    @Column(name = "Department_name") String name;
 
     public Department() {}
 
