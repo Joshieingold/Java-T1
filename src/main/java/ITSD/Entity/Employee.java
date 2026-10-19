@@ -17,6 +17,7 @@ public class Employee implements IEntityIntPK {
 
     @OneToOne(mappedBy = "employee", cascade = CascadeType.ALL,
               orphanRemoval = true)
+    @JoinColumn(name = "Payroll_id")
     Payroll payroll;
 
     public int getId() { return id; }

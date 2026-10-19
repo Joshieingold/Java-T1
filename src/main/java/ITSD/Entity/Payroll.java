@@ -14,7 +14,7 @@ public class Payroll implements IEntityIntPK {
     @OneToOne(fetch = FetchType.LAZY)
     Employee employee;
 
-    @Column(name = "PayCategory")
+    @Column(name = "PayCategory_id")
     @Enumerated(EnumType.ORDINAL)
     PayCategory category;
 
