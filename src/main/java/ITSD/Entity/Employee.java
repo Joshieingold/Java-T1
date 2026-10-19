@@ -9,18 +9,15 @@ import jakarta.persistence.*;
 public class Employee implements IEntityIntPK {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Employee_id")
     int id;
+    @Column(name = "Employee_cdoe") String code;
+    @Column(name = "Employee_name") String name;
 
-    String code;
+    @ManyToOne Department department;
 
-    String name;
-
-    @ManyToOne
-    Department department;
-
-    @OneToOne(mappedBy = "employee",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true)
+    @OneToOne(mappedBy = "employee", cascade = CascadeType.ALL,
+              orphanRemoval = true)
     Payroll payroll;
 
     public int getId() { return id; }
@@ -33,15 +30,16 @@ public class Employee implements IEntityIntPK {
     public void setName(String name) { this.name = name; }
 
     public Department getDepartment() { return department; }
-    public void setDepartment(Department department) { this.department = department; }
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
 
     public Payroll getPayroll() { return payroll; }
     public void setPayroll(Payroll payroll) { this.payroll = payroll; }
 
     @Override
     public String toString() {
-        return "Employee{" +
-                "name='" + name + '\'' +
-                '}';
+        return "Employee{"
+            + "name='" + name + '\'' + '}';
     }
 }

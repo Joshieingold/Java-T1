@@ -3,7 +3,6 @@ package ITSD.Service;
 import ITSD.Entity.*;
 import ITSD.Repository.*;
 import jakarta.servlet.http.HttpServletRequest;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,16 +17,19 @@ public class EmployeeService implements AutoCloseable {
         payrollRepo = new RepositoryIntPK<>(Payroll.class);
     }
 
-    //NOTE: in order to have one common instance of this Service class for each session.
-    // the attribute name HERE must match the id= used in the JSP useBean
+    // NOTE: in order to have one common instance of this Service class for each
+    // session.
+    //  the attribute name HERE must match the id= used in the JSP useBean
     //
     static final String ATTR_NAME = "es";
 
     public static EmployeeService get(HttpServletRequest request) {
-        EmployeeService service = (EmployeeService) request.getSession().getAttribute(ATTR_NAME);
+        EmployeeService service =
+            (EmployeeService)request.getSession().getAttribute(ATTR_NAME);
         if (service == null) {
             service = new EmployeeService();
-            System.out.println("new EmployeeService, SessionID=" + request.getSession().getId());
+            System.out.println("new EmployeeService, SessionID=" +
+                               request.getSession().getId());
             request.getSession().setAttribute(ATTR_NAME, service);
         }
         return service;
@@ -35,16 +37,25 @@ public class EmployeeService implements AutoCloseable {
 
     @Override
     public void close() throws Exception {
-        try { departmentRepo.close(); } catch (Exception _) { }
-        try { employeeRepo.close(); } catch (Exception _) { }
-        try { payrollRepo.close(); } catch (Exception _) { }
+        try {
+            departmentRepo.close();
+        } catch (Exception _) {
+        }
+        try {
+            employeeRepo.close();
+        } catch (Exception _) {
+        }
+        try {
+            payrollRepo.close();
+        } catch (Exception _) {
+        }
     }
 
     public boolean isAdmin(HttpServletRequest request) {
         Object o = request.getSession().getAttribute("isAdmin");
         if (o == null)
             return false;
-        return (boolean) o;
+        return (boolean)o;
     }
 
     public void setAdmin(HttpServletRequest request, boolean isAdmin) {
@@ -52,60 +63,97 @@ public class EmployeeService implements AutoCloseable {
     }
 
     // return a list of all Departments
-    public List<Department> getDepartments() {
-        // TODO 2.1 getDepartments()
-        return new ArrayList<>();
-    }
+    public List<Department> getDepartments() { return departmentRepo.getAll(); }
 
     // return the department matching the supplied PK
     public Department getDepartment(String id) {
-        // TODO 2.2 getDepartment(id)
+        List<Department> all = getDepartments();
+        for (int i = 0; i < all.size(); i++) {
+            Department current = all.get(i);
+            if (current.getId() == Integer.parseInt(id)) {
+                return current;
+            }
+        }
         return new Department();
     }
 
     // return the department matching the supplied PK
     public Department getDepartment(int id) {
-        // TODO 2.2 getDepartment()
+        List<Department> all = getDepartments();
+        for (int i = 0; i < all.size(); i++) {
+            Department current = all.get(i);
+            if (current.getId() == id) {
+                return current;
+            }
+        }
         return new Department();
     }
 
     // return a list of all Employees
-    public List<Employee> getEmployees() {
-        // TODO 2.3 getEmployees()
-        return new ArrayList<>();
-    }
+    public List<Employee> getEmployees() { return employeeRepo.getAll(); }
 
     // return the employee matching the supplied PK
     public Employee getEmployee(String id) {
-        // TODO 2.4 getEmployee(id)
+        List<Employee> all = getEmployees();
+        for (int i = 0; i < all.size(); i++) {
+            Employee current = all.get(i);
+            if (current.getId() == Integer.parseInt(id)) {
+                return current;
+            }
+        }
         return new Employee();
     }
 
     // return the employee matching the supplied PK
     public Employee getEmployee(int id) {
-        // TODO 2.4 getEmployee(id)
+        List<Employee> all = getEmployees();
+        for (int i = 0; i < all.size(); i++) {
+            Employee current = all.get(i);
+            if (current.getId() == id) {
+                return current;
+            }
+        }
         return new Employee();
     }
 
     // insert or update an employee
     public void updateEmployee(Employee e, boolean isAdmin) {
 
-        // TODO 2.4 update() - Rule 1 - Name,Code & Department must be supplied
-//        throw new EmployeeServiceException("Rule 1: Name, Code & Department are required");
+        // update() - Rule 1 - Name,Code & Department must be supplied
+        //        throw new EmployeeServiceException("Rule 1: Name, Code &
+        //        Department are required");
+        // Rule 1:
+        if (e.getDepartment() == null) {
+            throw new EmployeeServiceException(
+                "Rule 1: Name, Code & Department are required");
+        }
+        if (e.getCode().isEmpty() || e.getCode() == null) {
+            throw new EmployeeServiceException(
+                "Rule 1: Name, Code & Department are required");
+        }
+        if (e.getName() == null || e.getName().isEmpty()) {
+            throw new EmployeeServiceException(
+                "Rule 1: Name, Code & Department are required");
+        }
 
-        // TODO 2.5 update() - Rule 2 - pay must not be zero
-//        if (isAdmin) {
-//            throw new EmployeeServiceException("Rule 2: Hourly Rate is required");
-//            throw new EmployeeServiceException("Rule 2: Annual Salary is required");
-//            throw new EmployeeServiceException("Rule 2: Invalid PayCategory");
-//        }
-
-        // TODO 2.6 update() - do database insert or update
+        if (isAdmin) {
+            if (e.getPayroll().getCategory() == PayCategory.Salary) {
+                if (e.getPayroll().getAnnualSalary() <= 0) {
+                    throw new EmployeeServiceException(
+                        "Rule 2: Annual Salary is required");
+                }
+            } else if (e.getPayroll().getCategory() == PayCategory.Hourly) {
+                if (e.getPayroll().getHourlyRate() <= 0) {
+                    throw new EmployeeServiceException(
+                        "Rule 2: Hourly Rate is required");
+                }
+            } else {
+                throw new EmployeeServiceException(
+                    "Rule 2: Invalid PayCategory");
+            }
+        }
+        employeeRepo.insert(e);
     }
-
     // delete an employee
-    public void deleteEmployee(Employee e) {
-        // TODO 2.7 delete() - do database delete
-    }
-
+    public void deleteEmployee(Employee e) { employeeRepo.delete(e.getId()); }
 }

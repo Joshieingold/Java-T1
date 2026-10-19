@@ -1,19 +1,16 @@
 package ITSD.Entity;
 
 import ITSD.Repository.IEntityIntPK;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
-// TODO 1.1 Department Entity
-
 @Entity
 public class Department implements IEntityIntPK {
-    @Id
-    int id;
+    @Id @Column(name = "Department_id") int id;
+    @Column(name = "CustomerName") String name;
 
-    String name;
-
-    public Department() { }
+    public Department() {}
 
     public Department(int id, String name) {
         this.id = id;
@@ -28,8 +25,7 @@ public class Department implements IEntityIntPK {
 
     @Override
     public String toString() {
-        return "Department{" +
-                "name='" + name + '\'' +
-                '}';
+        return "Department{"
+            + "name='" + name + '\'' + '}';
     }
 }

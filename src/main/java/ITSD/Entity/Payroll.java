@@ -3,22 +3,19 @@ package ITSD.Entity;
 import ITSD.Repository.IEntityIntPK;
 import jakarta.persistence.*;
 
-// TODO 1.3 Payroll Entity
-
 @Entity
 public class Payroll implements IEntityIntPK {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Payroll_id")
     int id;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    Employee employee;
+    @OneToOne(fetch = FetchType.LAZY) Employee employee;
 
-    @Enumerated(EnumType.ORDINAL)
-    PayCategory category;
+    @Enumerated(EnumType.ORDINAL) PayCategory category;
 
-    double hourlyRate;
-    double annualSalary;
+    @Column(name = "Hourly_Rate") double hourlyRate;
+    @Column(name = "Annual_Salary") double annualSalary;
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -30,16 +27,18 @@ public class Payroll implements IEntityIntPK {
     public void setCategory(PayCategory category) { this.category = category; }
 
     public double getHourlyRate() { return hourlyRate; }
-    public void setHourlyRate(double hourlyRate) { this.hourlyRate = hourlyRate; }
+    public void setHourlyRate(double hourlyRate) {
+        this.hourlyRate = hourlyRate;
+    }
 
     public double getAnnualSalary() { return annualSalary; }
-    public void setAnnualSalary(double annualSalary) { this.annualSalary = annualSalary; }
+    public void setAnnualSalary(double annualSalary) {
+        this.annualSalary = annualSalary;
+    }
 
     @Override
     public String toString() {
-        return "Payroll{" +
-                "employee=" + employee +
-                ", category=" + category +
-                '}';
+        return "Payroll{"
+            + "employee=" + employee + ", category=" + category + '}';
     }
 }

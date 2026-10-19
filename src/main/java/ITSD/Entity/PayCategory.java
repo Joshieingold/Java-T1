@@ -1,7 +1,9 @@
 package ITSD.Entity;
 
 public enum PayCategory {
-    Unknown, Hourly, Salary;
+    Unknown,
+    Hourly,
+    Salary;
 
     public static PayCategory fromString(String s) {
         for (PayCategory pc : PayCategory.values())
@@ -12,8 +14,10 @@ public enum PayCategory {
 
     public static PayCategory fromInteger(int n) {
         switch (n) {
-            case 1: return Hourly;
-            case 2: return Salary;
+        case 1:
+            return Hourly;
+        case 2:
+            return Salary;
         }
         return null;
     }
