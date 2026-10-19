@@ -155,7 +155,6 @@ public class EmployeeService implements AutoCloseable {
                     "Rule 2: Invalid PayCategory");
             }
         }
-
         BetterUpdate(e);
     }
     private void BetterUpdate(Employee e) {
